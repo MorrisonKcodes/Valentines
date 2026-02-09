@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bree, Will You Be My Valentine? 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      z-index: 10;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    .heart {
+      font-size: 60px;
+      animation: beat 1s infinite;
+      margin: 20px 0;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    button {
+      background: white;
+      color: #ff4d6d;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffe6eb;
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.1em;
+    }
+
+    /* Falling hearts animation */
+    .falling-heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 24px;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Bree 💕</h1>
+    <h2>Will you be my Valentine?</h2>
+    <div class="heart">❤️</div>
+
+    <button onclick="sayYes()">YES 😄</button>
+    <button onclick="sayYes()">OF COURSE 😍</button>
+
+    <div id="message" class="hidden">
+      🥰 Yay! Happy Valentine’s Day, Bree!<br>
+      Here’s to more laughter, adventures, and inside jokes! 🎉💖
+    </div>
+  </div>
+
+  <script>
+    // Show message
+    function sayYes() {
+      document.getElementById("message").style.display = "block";
+    }
+
+    // Falling hearts effect
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('falling-heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+      heart.innerText = '❤️';
+      document.body.appendChild(heart);
+
+      // Remove after animation
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    // Create hearts continuously
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
